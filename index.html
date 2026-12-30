@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk note</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      font: 16px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f1ea;
+      color: #1c1915;
+    }
+    main { max-width: 28rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    p.lead { margin: 0 0 1rem; color: #5c564c; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #e4dfd4; }
+    th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #6b6458; }
+    .status {
+      margin: 1rem 0;
+      padding: 0.75rem 0.8rem;
+      background: #1c1915;
+      color: #f4f1ea;
+      border-radius: 0.5rem;
+    }
+    .status strong { display: block; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #c8c0b2; }
+    .bubble {
+      min-height: 3.2rem;
+      margin-top: 0.35rem;
+      white-space: pre-wrap;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 6rem;
+      font: inherit;
+      padding: 0.6rem;
+      border: 1px solid #c9c1b3;
+      border-radius: 0.5rem;
+      background: #fff;
+    }
+    .readout {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.8rem;
+      background: #fff;
+      border: 1px dashed #c9c1b3;
+      border-radius: 0.5rem;
+    }
+    .readout span { display: block; white-space: pre-wrap; word-break: break-word; }
+    .meta { color: #6b6458; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Desk note</h1>
+    <p class="lead">Made-up rows for a keyboard and rotation check. Nothing here is a real account.</p>
+    <table>
+      <thead>
+        <tr><th>Tag</th><th>Item</th><th>Spot</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A-100</td><td>Green notebook</td><td>Shelf 2</td></tr>
+        <tr><td>B-204</td><td>Blue mug</td><td>Window</td></tr>
+        <tr><td>C-318</td><td>Yellow pencil</td><td>Drawer</td></tr>
+      </tbody>
+    </table>
+    <div class="status" aria-live="polite">
+      <strong id="phase">Working</strong>
+      <div class="bubble" id="stream"></div>
+      <div class="meta" id="clock">0s</div>
+    </div>
+    <label for="note">Type here</label>
+    <textarea id="note" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tap and type"></textarea>
+    <div class="readout">
+      <div class="meta">Last input</div>
+      <span id="last">(empty)</span>
+      <div class="meta" id="count">0 characters</div>
+    </div>
+  </main>
+  <script>
+    var words = ["Checking", "the", "shelf,", "then", "the", "window,", "then", "the", "drawer.", "Still", "working."];
+    var phases = ["Working", "Drafting", "Still working"];
+    var n = 0;
+    var stream = "";
+    var started = Date.now();
+    var phaseEl = document.getElementById("phase");
+    var streamEl = document.getElementById("stream");
+    var clockEl = document.getElementById("clock");
+    var note = document.getElementById("note");
+    var last = document.getElementById("last");
+    var count = document.getElementById("count");
+
+    function paint() {
+      var secs = Math.floor((Date.now() - started) / 1000);
+      phaseEl.textContent = phases[Math.floor(secs / 3) % phases.length];
+      stream += (stream ? " " : "") + words[n % words.length];
+      n += 1;
+      if (stream.length > 180) stream = words[n % words.length];
+      streamEl.textContent = stream;
+      clockEl.textContent = secs + "s";
+    }
+
+    function showInput() {
+      var text = note.value;
+      last.textContent = text.length ? text : "(empty)";
+      count.textContent = text.length + (text.length === 1 ? " character" : " characters");
+    }
+
+    note.addEventListener("input", showInput);
+    paint();
+    setInterval(paint, 1000);
+  </script>
+</body>
+</html>
