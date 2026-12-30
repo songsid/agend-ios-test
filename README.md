@@ -1,6 +1,6 @@
 # agend-ios-test
 
-Private static page for a macOS Cloud Agent trial. This repository has no application source, no real data, and no secrets.
+Public page for a macOS Cloud Agent trial. This repository has no application source, no real data, and no secrets.
 
 ## macOS selection
 
@@ -18,9 +18,9 @@ Source: [macOS Cloud Agents](https://docs.grok.com/build/agents-window/cloud-age
 
 ## Start the run yourself
 
-Open this private repository in the Agents Window, choose **Cloud**, and choose **macOS**. Paste the prompt below. Nothing in this repository starts a run.
+Open this repository in the Agents Window, choose **Cloud**, and choose **macOS**. Paste one prompt below. Nothing in this repository starts a run.
 
-## Run prompt
+## Run 1
 
 ```
 You are on a macOS Cloud Agent. This repository is only a static test page. Do not add dependencies, do not print tokens, and do not change files unless a step cannot be done otherwise.
@@ -37,3 +37,24 @@ You are on a macOS Cloud Agent. This repository is only a static test page. Do n
 ## Page
 
 `index.html` shows three made-up rows, a status line that rewrites itself every second, a textarea, and a last-input readout. Serve it from this directory with `python3 -m http.server`.
+
+## Run 2
+
+Start this only after `@songsid/agend@2.5.1-beta.12` is on npm. One run, at most 45 minutes. Paste this prompt. Do not commit a fleet config or a sign-in code to this repository.
+
+```
+You are on a macOS Cloud Agent. Stop at 45 minutes from the start and report whatever state you reached, even mid-step. Use made-up names only. Do not sign in to an AI vendor, do not enter a bot token, an API key, or a registry password, and do not print a sign-in code. Do not commit, and do not push.
+
+1. Confirm the OS is macOS. Note the clock. You must stop at 45 minutes.
+2. Install the published package, with no registry login:
+   npm install -g @songsid/agend@2.5.1-beta.12
+   If that version is missing, or npm asks you to log in, do not log in. Fall back once: git clone --branch v2.5.1-beta.12 --depth 1 https://github.com/songsid/AgEnD.git into a new folder, then npm ci and npm run build there, and use node dist/cli.js as agend. If the tag is missing too, stop and report that. Do not copy files from any other machine.
+3. On this Mac only, make a new empty folder ~/desk-note and a throwaway web-only fleet config. No chat channel, no token, no .env secrets. One instance named desk, working directory ~/desk-note. Leave the config and that folder uncommitted. Do not install a coding CLI to satisfy setup.
+4. Start the fleet. The dashboard listens on http://127.0.0.1:19280/. If it does not listen, report the error and stop.
+5. On this same Mac, print a one-time web sign-in code with agend web --code. Boot one iPhone simulator (xcrun simctl list devices available, then xcrun simctl boot). Hide the hardware keyboard. Open Simulator Safari to http://127.0.0.1:19280/ and sign in with that code. Do not put the code in the report or in a file you commit. Screenshot only after the chat is open.
+6. Open the desk chat. Focus the composer. If a Zhuyin keyboard is available, switch to it, type a few syllables, and stop while the composition is still uncommitted. Screenshot that.
+7. Type a short made-up sentence. If a working or status line is updating, type while it updates. If no agent is actually running, say so.
+8. Use Reply on a message you sent so the reply bar is visible, focus the composer, and with the software keyboard up check that the reply bar sits above the keyboard. Screenshot.
+9. Rotate to landscape, then back to portrait. Screenshot both. Say whether the draft and the reply bar stayed visible.
+10. Report what worked and what failed: package or clone, dashboard, simulator Safari, sign-in, Zhuyin mid-composition, typing, reply bar above the keyboard, and rotation. Do not include the sign-in code.
+```
